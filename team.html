@@ -410,11 +410,15 @@
   .page-badge {
     display:inline-flex; align-items:center; gap:8px;
     font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase;
-    color:rgba(255,255,255,0.45); border:1px solid rgba(180,60,220,0.35);
+    color:rgba(255,255,255,0.85); border:1px solid rgba(255,45,120,0.7);
     padding:6px 16px; border-radius:3px; margin-bottom:20px;
-    animation:fadeUp 0.8s ease both;
+    animation:fadeUp 0.8s ease both, badgePulse 3s ease-in-out infinite;
+    background:rgba(255,45,120,0.06);
+    box-shadow:0 0 10px rgba(255,45,120,0.3), 0 0 24px rgba(180,50,255,0.15), inset 0 0 10px rgba(255,45,120,0.05);
+    text-shadow:0 0 10px rgba(255,45,120,0.6), 0 0 20px rgba(180,50,255,0.3);
   }
-  .page-badge::before { content:'+'; color:var(--pink); margin-right:2px; }
+  .page-badge::before { content:'+'; color:var(--pink); margin-right:2px; text-shadow:0 0 8px var(--pink), 0 0 16px var(--pink); }
+  @keyframes badgePulse { 0%,100%{box-shadow:0 0 10px rgba(255,45,120,0.3),0 0 24px rgba(180,50,255,0.15),inset 0 0 10px rgba(255,45,120,0.05);border-color:rgba(255,45,120,0.7)} 50%{box-shadow:0 0 18px rgba(255,45,120,0.55),0 0 40px rgba(180,50,255,0.3),inset 0 0 16px rgba(255,45,120,0.08);border-color:rgba(255,45,120,1)} }
   .page-title {
     font-family:'Orbitron',sans-serif; font-weight:700; font-size:clamp(44px,8vw,88px);
     background:linear-gradient(160deg,#ff8ed4 0%,#ff2d78 50%,#e040fb 100%);
@@ -536,8 +540,8 @@
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="team.html" class="active">Team</a></li>
-    <li><a href="#">Status</a></li>
-    <li><a href="#">Information</a></li>
+    <li><a href="status.html">Status</a></li>
+    <li><a href="information.html">Information</a></li>
     <li><a href="#">Announcements</a></li>
   </ul>
   <div class="nav-clock" id="clock">00:00:00</div>

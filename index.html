@@ -3,138 +3,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nova Syndicate — Team</title>
+<title>Nova Syndicate</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root { --pink:#ff2d78; --magenta:#cc44ff; --purple:#9933ff; --dark:#05030f; }
-  html, body { width:100%; min-height:100%; background:var(--dark); color:#fff; font-family:'Rajdhani',sans-serif; overflow-x:hidden; }
-  #stars-canvas,#grid-canvas { position:fixed; inset:0; pointer-events:none; }
-  #stars-canvas{z-index:0;} #grid-canvas{z-index:1;}
 
+  :root {
+    --pink: #ff2d78;
+    --magenta: #cc44ff;
+    --purple: #9933ff;
+    --dark: #05030f;
+    --dark2: #0a0518;
+    --dark3: #0f0825;
+    --grid-color: rgba(150, 50, 200, 0.08);
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── STARS CANVAS ── */
+  #stars-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── GRID CANVAS ── */
+  #grid-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ── NAV ── */
   nav {
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:0 40px; height:56px;
-    background:rgba(5,3,15,0.75); backdrop-filter:blur(12px);
-    border-bottom:1px solid rgba(180,50,220,0.15);
-  }
-  .nav-logo { font-family:'Orbitron',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.15em; color:var(--pink); text-transform:uppercase; text-decoration:none; }
-  .nav-links { display:flex; gap:36px; list-style:none; }
-  .nav-links a { font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.6); text-decoration:none; transition:color 0.2s; position:relative; }
-  .nav-links a.active { color:#fff; }
-  .nav-links a.active::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--pink); }
-  .nav-links a:hover { color:#fff; }
-  .nav-clock { font-family:'Share Tech Mono',monospace; font-size:13px; color:rgba(255,255,255,0.8); background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); padding:6px 14px; border-radius:4px; }
-
-  .page { position:relative; z-index:10; padding:110px 60px 100px; max-width:1100px; margin:0 auto; }
-
-  /* HEADER */
-  .page-header { text-align:center; margin-bottom:52px; }
-  .page-badge {
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase;
-    color:rgba(255,255,255,0.45); border:1px solid rgba(180,60,220,0.35);
-    padding:6px 16px; border-radius:3px; margin-bottom:20px;
-    animation:fadeUp 0.8s ease both;
-  }
-  .page-badge::before { content:'+'; color:var(--pink); margin-right:2px; }
-  .page-title {
-    font-family:'Orbitron',sans-serif; font-weight:700; font-size:clamp(44px,8vw,88px);
-    background:linear-gradient(160deg,#ff8ed4 0%,#ff2d78 50%,#e040fb 100%);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-    filter:drop-shadow(0 0 28px rgba(255,45,120,0.3));
-    animation:fadeUp 0.8s 0.1s ease both; margin-bottom:12px;
-  }
-  .page-sub { font-size:15px; color:rgba(255,255,255,0.38); letter-spacing:0.04em; font-weight:500; animation:fadeUp 0.8s 0.2s ease both; }
-
-  /* SECTION */
-  .section { margin-bottom:56px; }
-  .section-divider {
-    display:flex; align-items:center; gap:14px; margin-bottom:30px;
-    animation:fadeUp 0.7s 0.25s ease both;
-  }
-  .section-divider::before,.section-divider::after {
-    content:''; flex:1; height:1px;
-    background: rgba(120, 40, 180, 0.45);
-  }
-  .section-label {
-    display:flex; align-items:center; gap:9px;
-    font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.32em; text-transform:uppercase;
-    color:rgba(255,255,255,0.38); white-space:nowrap;
-  }
-  .section-dot { width:6px; height:6px; border-radius:50%; background:var(--magenta); box-shadow:0 0 7px var(--magenta); animation:pulse 2s infinite; }
-
-  /* GRID */
-  .card-grid { display:flex; flex-wrap:wrap; gap:22px; justify-content:center; animation:fadeUp 0.8s 0.3s ease both; }
-
-  /* CARD */
-  .card {
-    position:relative; width:215px;
-    background:rgba(10,3,28,0.85);
-    border:1px solid rgba(160,45,220,0.28);
-    border-radius:14px; padding:30px 18px 22px;
-    text-align:center; overflow:hidden; cursor:default;
-    transition:transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-    backdrop-filter:blur(8px);
-    box-shadow: 0 0 0 1px rgba(180,50,255,0.08), inset 0 0 20px rgba(120,20,200,0.05);
-  }
-  .card:hover { transform:translateY(-5px); border-color:rgba(255,45,120,0.6); box-shadow:0 8px 36px rgba(180,40,255,0.22), 0 0 0 1px rgba(255,45,120,0.15), inset 0 0 24px rgba(160,40,255,0.06); }
-
-  /* left glow bar */
-  .card::before {
-    content:''; position:absolute; top:10%; left:0; bottom:10%;
-    width:2px;
-    background:linear-gradient(180deg,transparent,rgba(255,45,120,0.7),rgba(180,50,255,0.7),transparent);
-    border-radius:2px;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 56px;
+    background: rgba(5, 3, 15, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(180, 50, 220, 0.15);
   }
 
-  /* top highlight line */
-  .card-top-line {
-    position:absolute; top:0; left:8%; right:8%; height:1px;
-    background:linear-gradient(90deg,transparent,rgba(255,45,120,0.6),rgba(180,50,255,0.6),transparent);
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--pink);
+    text-transform: uppercase;
+    text-decoration: none;
   }
 
-  /* bottom line */
-  .card::after {
-    content:''; position:absolute; bottom:0; left:8%; right:8%; height:1px;
-    background:linear-gradient(90deg,transparent,rgba(180,50,255,0.4),transparent);
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
   }
 
-  /* AVATAR */
-  .avatar-wrap { position:relative; width:76px; height:76px; margin:0 auto 16px; }
-  .avatar-ring { position:absolute; inset:-4px; border-radius:50%; background:conic-gradient(from 0deg,var(--pink),var(--magenta),var(--purple),var(--pink)); animation:spinRing 5s linear infinite; opacity:0.6; }
-  .avatar-ring-mask { position:absolute; inset:2px; border-radius:50%; background:#070115; }
-  .avatar-img { position:absolute; inset:5px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; font-family:'Orbitron',sans-serif; font-size:20px; font-weight:900; color:rgba(255,255,255,0.9); }
-
-  /* INFO */
-  .member-name { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:18px; color:#fff; margin-bottom:4px; }
-  .member-role-label { font-family:'Share Tech Mono',monospace; font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--pink); margin-bottom:12px; }
-  .member-role-label.co    { color:#cc44ff; }
-  .member-role-label.mgmt  { color:#44ddff; }
-  .member-role-label.media { color:#ffcc44; }
-  .member-role-label.mod   { color:#44ff99; }
-  .member-bio { font-size:13px; color:rgba(255,255,255,0.42); line-height:1.55; margin-bottom:16px; font-weight:400; }
-  .member-badge {
-    display:inline-block; font-family:'Share Tech Mono',monospace; font-size:9px;
-    letter-spacing:0.2em; text-transform:uppercase; padding:5px 12px; border-radius:3px;
-    border:1px solid rgba(255,45,120,0.38); color:rgba(255,255,255,0.5); background:rgba(255,45,120,0.06);
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
   }
-  .member-badge.co    { border-color:rgba(204,68,255,0.38); background:rgba(204,68,255,0.06); }
-  .member-badge.mgmt  { border-color:rgba(68,221,255,0.38); background:rgba(68,221,255,0.06); }
-  .member-badge.media { border-color:rgba(255,204,68,0.38); background:rgba(255,204,68,0.06); }
-  .member-badge.mod   { border-color:rgba(68,255,153,0.38); background:rgba(68,255,153,0.06); }
 
-  /* STATUS */
-  .status-bar { position:fixed; bottom:0; left:0; right:0; z-index:100; background:rgba(5,3,15,0.9); border-top:1px solid rgba(180,50,220,0.2); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; gap:48px; height:40px; padding:0 40px; }
-  .status-item { display:flex; align-items:center; gap:8px; font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; }
-  .status-dot { width:7px; height:7px; border-radius:50%; box-shadow:0 0 6px currentColor; animation:pulse 2s infinite; }
-  .dot-green{background:#00e676;color:#00e676;} .dot-yellow{background:#ffd740;color:#ffd740;} .dot-pink{background:var(--pink);color:var(--pink);}
-  .status-label{color:rgba(255,255,255,0.4);margin-right:2px;} .status-value{color:#fff;font-weight:700;}
+  .nav-links a.active,
+  .nav-links a:hover { color: #fff; }
 
-  @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
-  @keyframes pulse  { 0%,100%{opacity:1} 50%{opacity:0.4} }
-  @keyframes spinRing { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: var(--pink);
+  }
+
+  .nav-clock {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 120px;
+  }
+
+  /* radial glow behind hero text */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -55%);
+    width: 700px; height: 500px;
+    background: radial-gradient(ellipse, rgba(160, 40, 240, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    border: 1px solid rgba(180,60,220,0.4);
+    padding: 7px 18px;
+    border-radius: 3px;
+    margin-bottom: 36px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '+';
+    color: var(--pink);
+    font-size: 14px;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.92;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .hero-title .line1 {
+    display: block;
+    font-size: clamp(80px, 15vw, 172px);
+    background: linear-gradient(160deg, #ff8ed4 0%, #ff2d78 45%, #e040fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeDown 0.9s 0.1s ease both;
+    filter: drop-shadow(0 0 30px rgba(255,45,120,0.3));
+  }
+
+  .hero-title .line2 {
+    display: block;
+    font-size: clamp(52px, 10.5vw, 122px);
+    background: linear-gradient(160deg, #e090ff 0%, #cc44ff 40%, #8822ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeDown 0.9s 0.2s ease both;
+    filter: drop-shadow(0 0 30px rgba(180,40,255,0.3));
+  }
+
+  .hero-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 14px;
+    animation: fadeDown 0.9s 0.3s ease both;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+    margin: 0 auto 40px;
+    animation: fadeDown 0.9s 0.35s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    animation: fadeDown 0.9s 0.45s ease both;
+  }
+
+  .btn-primary {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--pink), var(--magenta));
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 28px rgba(255,45,120,0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(255,45,120,0.6);
+  }
+
+  .btn-secondary {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ── COLLABORATORS SECTION ── */
+  .collab-section {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 80px;
+  }
+
+  .collab-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .collab-title span {
+    color: var(--pink);
+  }
+
+  /* ── STATUS BAR ── */
+  .status-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(5, 3, 15, 0.9);
+    border-top: 1px solid rgba(180,50,220,0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 10px 40px;
+    height: 40px;
+  }
+
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    box-shadow: 0 0 6px currentColor;
+    animation: pulse 2s infinite;
+  }
+
+  .dot-green  { background: #00e676; color: #00e676; }
+  .dot-yellow { background: #ffd740; color: #ffd740; }
+  .dot-pink   { background: var(--pink); color: var(--pink); }
+
+  .status-label {
+    color: rgba(255,255,255,0.4);
+    margin-right: 2px;
+  }
+
+  .status-value {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* ── PLANET ── */
+  #planet-canvas {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    width: 380px;
+    height: 380px;
+  }
+
+  /* ── ANIMATED PARTICLES (CSS) ── */
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(0) scale(1); }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-100vh) scale(0.5); }
+  }
+
+  @keyframes tickGlow {
+    0%, 100% { box-shadow: 0 0 8px rgba(255,45,120,0.3); }
+    50%       { box-shadow: 0 0 20px rgba(255,45,120,0.7); }
+  }
 </style>
 </head>
 <body>
@@ -142,11 +369,12 @@
 <canvas id="stars-canvas"></canvas>
 <canvas id="grid-canvas"></canvas>
 
+<!-- NAV -->
 <nav>
-  <a class="nav-logo" href="nova-syndicate.html">Nova Syndicate</a>
+  <a class="nav-logo" href="nova-syndicate.html" style="text-decoration:none;">Nova Syndicate</a>
   <ul class="nav-links">
-    <li><a href="nova-syndicate.html">Home</a></li>
-    <li><a href="#" class="active">Team</a></li>
+    <li><a href="nova-syndicate.html" class="active">Home</a></li>
+    <li><a href="nova-syndicate-team.html">Team</a></li>
     <li><a href="#">Status</a></li>
     <li><a href="#">Information</a></li>
     <li><a href="#">Announcements</a></li>
@@ -154,189 +382,655 @@
   <div class="nav-clock" id="clock">00:00:00</div>
 </nav>
 
-<main class="page">
-
-  <div class="page-header">
-    <div class="page-badge">Nova Syndicate</div>
-    <h1 class="page-title">Our Team</h1>
-    <p class="page-sub">The people behind Nova Syndicate</p>
+<!-- HERO -->
+<section class="hero">
+  <canvas id="planet-canvas"></canvas>
+  <div class="hero-badge">Official Network</div>
+  <h1 class="hero-title">
+    <span class="line1">Nova</span>
+    <span class="line2">Syndicate</span>
+  </h1>
+  <p class="hero-sub">Welcome to Nova Syndicate. We are a rising team<br>with a vision.</p>
+  <div class="hero-divider"></div>
+  <div class="hero-btns">
+    <button class="btn-primary">Join Discord</button>
+    <button class="btn-secondary" onclick="location.href='nova-syndicate-team.html'">Our Team</button>
   </div>
+</section>
 
-  <!-- LEADERSHIP -->
-  <div class="section">
-    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Leadership</div></div>
-    <div class="card-grid">
+<!-- COLLABORATORS -->
+<section class="collab-section">
+  <h2 class="collab-title">Collab<span>orators</span></h2>
+</section>
 
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#6a1a8a,#2a0050)">T</div>
-        </div>
-        <div class="member-name">Tazz</div>
-        <div class="member-role-label">Founder</div>
-        <div class="member-bio">Visionary and founder of Nova Syndicate.</div>
-        <div class="member-badge">Founder</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#5a1878,#200040)">T</div>
-        </div>
-        <div class="member-name">Tristan</div>
-        <div class="member-role-label">Founder</div>
-        <div class="member-bio">Visionary and founder of Nova Syndicate.</div>
-        <div class="member-badge">Founder</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#4a1268,#180035)">J</div>
-        </div>
-        <div class="member-name">Jme</div>
-        <div class="member-role-label co">Co-Founder</div>
-        <div class="member-bio">Helping shape the foundation of the Syndicate.</div>
-        <div class="member-badge co">Co-Founder</div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- MANAGEMENT -->
-  <div class="section">
-    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Management</div></div>
-    <div class="card-grid">
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#0a3060,#010c25)">Z</div>
-        </div>
-        <div class="member-name">ZeroX</div>
-        <div class="member-role-label mgmt">Manager</div>
-        <div class="member-bio">Keeping operations running smoothly.</div>
-        <div class="member-badge mgmt">Manager</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#0a2850,#010820)">V</div>
-        </div>
-        <div class="member-name">Vexora</div>
-        <div class="member-role-label mgmt">Manager</div>
-        <div class="member-bio">Overseeing team coordination and growth.</div>
-        <div class="member-badge mgmt">Manager</div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ADMINISTRATOR -->
-  <div class="section">
-    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Administrator</div></div>
-    <div class="card-grid">
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#2a0a60,#0a0230)">L</div>
-        </div>
-        <div class="member-name">Lead</div>
-        <div class="member-role-label" style="color:#ffaa44;">Lead Administrator</div>
-        <div class="member-bio">Leading the admin team and overseeing all operations.</div>
-        <div class="member-badge" style="border-color:rgba(255,170,68,0.38);background:rgba(255,170,68,0.06);">Lead Admin</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#1a0860,#080220)">A</div>
-        </div>
-        <div class="member-name">Admin</div>
-        <div class="member-role-label" style="color:#ff8844;">Administrator</div>
-        <div class="member-bio">Managing server infrastructure and permissions.</div>
-        <div class="member-badge" style="border-color:rgba(255,136,68,0.38);background:rgba(255,136,68,0.06);">Administrator</div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- MODS -->
-  <div class="section">
-    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Mods</div></div>
-    <div class="card-grid">
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#004a30,#001510)">H</div>
-        </div>
-        <div class="member-name">HeadMod</div>
-        <div class="member-role-label mod">Head Moderator</div>
-        <div class="member-bio">Leading the moderation team and enforcing the rules.</div>
-        <div class="member-badge mod">Head Mod</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#006040,#001a10)">P</div>
-        </div>
-        <div class="member-name">Pulsar</div>
-        <div class="member-role-label mod">Moderator</div>
-        <div class="member-bio">Keeping the community safe and active.</div>
-        <div class="member-badge mod">Moderator</div>
-      </div>
-
-    </div>
-  </div>
-
-</main>
-
+<!-- STATUS BAR -->
 <div class="status-bar">
-  <div class="status-item"><span class="status-dot dot-green"></span><span class="status-label">Discord</span><span class="status-value">Online</span></div>
-  <div class="status-item"><span class="status-dot dot-yellow"></span><span class="status-label">Team</span><span class="status-value">10 Members</span></div>
-  <div class="status-item"><span class="status-dot dot-pink"></span><span class="status-label">Social</span><span class="status-value">TikTok Active</span></div>
+  <div class="status-item">
+    <span class="status-dot dot-green"></span>
+    <span class="status-label">Discord</span>
+    <span class="status-value">Online</span>
+  </div>
+  <div class="status-item">
+    <span class="status-dot dot-yellow"></span>
+    <span class="status-label">Team</span>
+    <span class="status-value">10 Members</span>
+  </div>
+  <div class="status-item">
+    <span class="status-dot dot-pink"></span>
+    <span class="status-label">Social</span>
+    <span class="status-value">TikTok Active</span>
+  </div>
 </div>
 
 <script>
+// ── CLOCK ──
 function updateClock() {
-  const now=new Date(), h=String(now.getHours()).padStart(2,'0'), m=String(now.getMinutes()).padStart(2,'0'), s=String(now.getSeconds()).padStart(2,'0');
-  document.getElementById('clock').textContent=`${h}:${m}:${s}`;
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = `${h}:${m}:${s}`;
 }
-updateClock(); setInterval(updateClock,1000);
+updateClock();
+setInterval(updateClock, 1000);
 
-const canvas=document.getElementById('stars-canvas'), ctx=canvas.getContext('2d');
-let W,H,stars=[];
-function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
-function createStars(n){stars=[];for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+0.2,alpha:Math.random()*0.8+0.2,twinkleSpeed:Math.random()*0.02+0.005,twinkleOffset:Math.random()*Math.PI*2,color:Math.random()<0.3?`hsl(${280+Math.random()*60},100%,70%)`:'#fff'});}
-const orbs=[];const orbColors=['#ff2d78','#cc44ff','#9933ff','#4466ff','#00ccff','#ffcc00'];
-for(let i=0;i<12;i++)orbs.push({x:Math.random(),y:Math.random(),r:Math.random()*3+1.5,color:orbColors[Math.floor(Math.random()*orbColors.length)],alpha:Math.random()*0.6+0.4,twinkleOffset:Math.random()*Math.PI*2,twinkleSpeed:Math.random()*0.03+0.01});
-let t=0;
-function drawStars(){ctx.clearRect(0,0,W,H);t+=0.01;for(const s of stars){const a=s.alpha*(0.5+0.5*Math.sin(t*s.twinkleSpeed*60+s.twinkleOffset));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=s.color;ctx.globalAlpha=a;ctx.fill();}for(const o of orbs){const a=o.alpha*(0.4+0.6*Math.sin(t*o.twinkleSpeed*60+o.twinkleOffset));const g=ctx.createRadialGradient(o.x*W,o.y*H,0,o.x*W,o.y*H,o.r*6);g.addColorStop(0,o.color);g.addColorStop(1,'transparent');ctx.beginPath();ctx.arc(o.x*W,o.y*H,o.r*6,0,Math.PI*2);ctx.fillStyle=g;ctx.globalAlpha=a*0.6;ctx.fill();ctx.beginPath();ctx.arc(o.x*W,o.y*H,o.r,0,Math.PI*2);ctx.fillStyle=o.color;ctx.globalAlpha=a;ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(drawStars);}
-resize();createStars(260);drawStars();
-window.addEventListener('resize',()=>{resize();createStars(260);});
+// ── STAR FIELD ──
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
 
-const gc=document.getElementById('grid-canvas'),gx=gc.getContext('2d');
-let GW,GH;const CELL=70;let mouseX=-9999,mouseY=-9999;
-document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
-const cellFlashes=new Map();
-function spawnFlash(){const c=Math.floor(Math.random()*Math.ceil(GW/CELL)),r=Math.floor(Math.random()*Math.ceil(GH/CELL));const pink=Math.random()<0.5;cellFlashes.set(`${c},${r}`,{life:1,decay:0.02+Math.random()*0.03,r:pink?255:140,g:pink?40:30,b:pink?140:255});}
-function resizeGrid(){GW=gc.width=window.innerWidth;GH=gc.height=window.innerHeight;}
-let gt=0,lastFlash=0;
-function drawGrid(ts){gx.clearRect(0,0,GW,GH);gt=ts*0.001;const off=(gt*55)%CELL;const cols=Math.ceil(GW/CELL)+3,rows=Math.ceil(GH/CELL)+3;if(gt-lastFlash>0.3+Math.random()*0.5){spawnFlash();lastFlash=gt;}const rip=gx.createRadialGradient(mouseX,mouseY,0,mouseX,mouseY,160);rip.addColorStop(0,'rgba(200,60,255,0.1)');rip.addColorStop(0.5,'rgba(255,40,120,0.04)');rip.addColorStop(1,'transparent');gx.fillStyle=rip;gx.fillRect(0,0,GW,GH);for(const[key,f]of cellFlashes){f.life-=f.decay;if(f.life<=0){cellFlashes.delete(key);continue;}const[c,r]=key.split(',').map(Number);const x=c*CELL-off+CELL,y=r*CELL-off+CELL;gx.fillStyle=`rgba(${f.r},${f.g},${f.b},${f.life*0.15})`;gx.fillRect(x,y,CELL,CELL);gx.strokeStyle=`rgba(${f.r},${f.g},${f.b},${f.life*0.4})`;gx.lineWidth=1;gx.strokeRect(x+.5,y+.5,CELL-1,CELL-1);}for(let r=0;r<rows;r++){const y=r*CELL-off+CELL;const d=Math.abs(y-mouseY),hi=Math.max(0,1-d/200);gx.strokeStyle=hi>0.05?`rgba(${Math.round(180+hi*75)},50,255,${0.07+hi*0.1})`:'rgba(140,40,210,0.07)';gx.lineWidth=hi>0.05?1+hi:1;gx.beginPath();gx.moveTo(0,y);gx.lineTo(GW,y);gx.stroke();}for(let c=0;c<cols;c++){const x=c*CELL-off+CELL;const d=Math.abs(x-mouseX),hi=Math.max(0,1-d/200);gx.strokeStyle=hi>0.05?`rgba(255,${Math.round(40+hi*30)},${Math.round(120+hi*80)},${0.07+hi*0.1})`:'rgba(140,40,210,0.07)';gx.lineWidth=hi>0.05?1+hi:1;gx.beginPath();gx.moveTo(x,0);gx.lineTo(x,GH);gx.stroke();}gx.globalAlpha=1;for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){const x=c*CELL-off+CELL,y=r*CELL-off+CELL;const dist=Math.hypot(x-mouseX,y-mouseY),glow=Math.max(0,1-dist/180);if(glow>0.05){gx.beginPath();gx.arc(x,y,2+glow*3,0,Math.PI*2);gx.fillStyle=`rgba(220,80,255,${glow*0.8})`;gx.fill();}else{const p=0.15+0.1*Math.sin(gt*1.5+c*0.4+r*0.3);gx.beginPath();gx.arc(x,y,1,0,Math.PI*2);gx.fillStyle=`rgba(160,50,220,${p})`;gx.fill();}}gx.globalAlpha=1;requestAnimationFrame(drawGrid);}
-resizeGrid();window.addEventListener('resize',resizeGrid);requestAnimationFrame(drawGrid);
+let W, H, stars = [];
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function createStars(n) {
+  stars = [];
+  for (let i = 0; i < n; i++) {
+    const hue = Math.random() < 0.3 ? `hsl(${280 + Math.random()*60}, 100%, 70%)` : '#ffffff';
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.2,
+      alpha: Math.random() * 0.8 + 0.2,
+      twinkleSpeed: Math.random() * 0.02 + 0.005,
+      twinkleOffset: Math.random() * Math.PI * 2,
+      color: hue
+    });
+  }
+}
+
+// Bright colored orbs (the bigger colored dots from the screenshot)
+const orbs = [];
+const orbColors = ['#ff2d78','#cc44ff','#9933ff','#4466ff','#00ccff','#ffcc00'];
+for (let i = 0; i < 14; i++) {
+  orbs.push({
+    x: Math.random(),
+    y: Math.random(),
+    r: Math.random() * 3 + 1.5,
+    color: orbColors[Math.floor(Math.random() * orbColors.length)],
+    alpha: Math.random() * 0.6 + 0.4,
+    twinkleOffset: Math.random() * Math.PI * 2,
+    twinkleSpeed: Math.random() * 0.03 + 0.01
+  });
+}
+
+// ── SHOOTING STARS ──
+const shootingStars = [];
+
+function spawnShootingStar() {
+  const angle = (15 + Math.random() * 20) * Math.PI / 180;
+  const speed = 280 + Math.random() * 150;
+  const startX = Math.random() * W * 1.5 - W * 0.25;
+  const startY = Math.random() * H * 0.4;
+  const tailLen = 280 + Math.random() * 320;
+  const colors = [
+    [255, 255, 255],
+    [230, 180, 255],
+    [255, 180, 230],
+    [180, 220, 255],
+  ];
+  const col = colors[Math.floor(Math.random() * colors.length)];
+  shootingStars.push({
+    x: startX, y: startY,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    tailLen,
+    life: 1,
+    col,
+    width: 2.5 + Math.random() * 1.5,
+  });
+}
+
+let lastShoot = 0;
+
+let t = 0;
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  t += 0.01;
+
+  // Spawn shooting stars
+  if (t - lastShoot > 0.6 + Math.random() * 1.2) {
+    spawnShootingStar();
+    if (Math.random() < 0.3) spawnShootingStar(); // occasionally spawn 2 at once
+    lastShoot = t;
+  }
+
+  // Draw shooting stars
+  for (let i = shootingStars.length - 1; i >= 0; i--) {
+    const s = shootingStars[i];
+    const dt = 0.016;
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.life -= 0.003;
+    if (s.life <= 0 || s.x > W + 400 || s.y > H + 400) {
+      shootingStars.splice(i, 1);
+      continue;
+    }
+    const angle = Math.atan2(s.vy, s.vx);
+    const tailX = s.x - Math.cos(angle) * s.tailLen * s.life;
+    const tailY = s.y - Math.sin(angle) * s.tailLen * s.life;
+    const [r, g, b] = s.col;
+
+    // Wide glow trail
+    const glowGrad = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
+    glowGrad.addColorStop(0, `rgba(${r},${g},${b},0)`);
+    glowGrad.addColorStop(1, `rgba(${r},${g},${b},${s.life * 0.25})`);
+    ctx.beginPath();
+    ctx.moveTo(tailX, tailY);
+    ctx.lineTo(s.x, s.y);
+    ctx.strokeStyle = glowGrad;
+    ctx.lineWidth = s.width * 5;
+    ctx.stroke();
+
+    // Core trail
+    const grad = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
+    grad.addColorStop(0, `rgba(${r},${g},${b},0)`);
+    grad.addColorStop(0.5, `rgba(${r},${g},${b},${s.life * 0.6})`);
+    grad.addColorStop(1, `rgba(255,255,255,${s.life})`);
+    ctx.beginPath();
+    ctx.moveTo(tailX, tailY);
+    ctx.lineTo(s.x, s.y);
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = s.width;
+    ctx.stroke();
+
+    // Head glow
+    const hg = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 18);
+    hg.addColorStop(0, `rgba(255,255,255,${s.life * 0.9})`);
+    hg.addColorStop(0.3, `rgba(${r},${g},${b},${s.life * 0.6})`);
+    hg.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, 18, 0, Math.PI * 2);
+    ctx.fillStyle = hg;
+    ctx.fill();
+
+    // Bright head dot
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.width, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${s.life})`;
+    ctx.fill();
+  }
+
+  // Stars
+  for (const s of stars) {
+    const a = s.alpha * (0.5 + 0.5 * Math.sin(t * s.twinkleSpeed * 60 + s.twinkleOffset));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.color;
+    ctx.globalAlpha = a;
+    ctx.fill();
+  }
+
+  // Orbs
+  for (const o of orbs) {
+    const a = o.alpha * (0.4 + 0.6 * Math.sin(t * o.twinkleSpeed * 60 + o.twinkleOffset));
+    const grd = ctx.createRadialGradient(o.x*W, o.y*H, 0, o.x*W, o.y*H, o.r * 6);
+    grd.addColorStop(0, o.color);
+    grd.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(o.x*W, o.y*H, o.r * 6, 0, Math.PI * 2);
+    ctx.fillStyle = grd;
+    ctx.globalAlpha = a * 0.6;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(o.x*W, o.y*H, o.r, 0, Math.PI * 2);
+    ctx.fillStyle = o.color;
+    ctx.globalAlpha = a;
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+
+resize();
+createStars(280);
+draw();
+window.addEventListener('resize', () => { resize(); createStars(280); });
+
+// ══════════════════════════════════════════
+// ANIMATED GRID SYSTEM
+// ══════════════════════════════════════════
+const gc = document.getElementById('grid-canvas');
+const gx = gc.getContext('2d');
+let GW, GH, gOffset = 0;
+const CELL = 70;
+
+// Track mouse for ripple
+let mouseX = -9999, mouseY = -9999;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+// Cell flash pool — randomly lit cells
+const cellFlashes = new Map(); // key: "col,row" => { life, r, g, b }
+
+
+
+function spawnFlash() {
+  const cols = Math.ceil(GW / CELL);
+  const rows = Math.ceil(GH / CELL);
+  const c = Math.floor(Math.random() * cols);
+  const r = Math.floor(Math.random() * rows);
+  const pink = Math.random() < 0.5;
+  cellFlashes.set(`${c},${r}`, {
+    life: 1,
+    decay: 0.02 + Math.random() * 0.03,
+    r: pink ? 255 : 140,
+    g: pink ? 40 : 30,
+    b: pink ? 140 : 255,
+  });
+}
+
+function resizeGrid() {
+  GW = gc.width = window.innerWidth;
+  GH = gc.height = window.innerHeight;
+}
+
+let gt = 0, lastFlash = 0;
+
+function drawGrid(ts) {
+  gx.clearRect(0, 0, GW, GH);
+  gt = ts * 0.001;
+
+  // Scroll offset — fast diagonal movement
+  gOffset = (gt * 55) % CELL;
+
+  const cols = Math.ceil(GW / CELL) + 3;
+  const rows = Math.ceil(GH / CELL) + 3;
+  const ox = gOffset;
+  const oy = gOffset;
+
+  // ── Spawn events ──
+  if (gt - lastFlash > 0.25 + Math.random() * 0.4) { spawnFlash(); lastFlash = gt; }
+
+  // ── Mouse ripple glow ──
+  const rippleR = 160 + Math.sin(gt * 3) * 20;
+  const ripple = gx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, rippleR);
+  ripple.addColorStop(0,   'rgba(200, 60, 255, 0.12)');
+  ripple.addColorStop(0.5, 'rgba(255, 40, 120, 0.05)');
+  ripple.addColorStop(1,   'transparent');
+  gx.fillStyle = ripple;
+  gx.fillRect(0, 0, GW, GH);
+
+  // ── Cell flashes ──
+  for (const [key, f] of cellFlashes) {
+    f.life -= f.decay;
+    if (f.life <= 0) { cellFlashes.delete(key); continue; }
+    const [c, r] = key.split(',').map(Number);
+    const x = c * CELL - ox + CELL;
+    const y = r * CELL - oy + CELL;
+    const alpha = f.life * 0.18;
+    gx.fillStyle = `rgba(${f.r},${f.g},${f.b},${alpha})`;
+    gx.fillRect(x, y, CELL, CELL);
+    // border glow
+    gx.strokeStyle = `rgba(${f.r},${f.g},${f.b},${f.life * 0.5})`;
+    gx.lineWidth = 1;
+    gx.strokeRect(x + 0.5, y + 0.5, CELL - 1, CELL - 1);
+  }
+
+  // ── Grid lines ──
+  // Horizontal
+  for (let r = 0; r < rows; r++) {
+    const y = r * CELL - oy + CELL;
+    // Distance from mouse for highlight
+    const dist = Math.abs(y - mouseY);
+    const highlight = Math.max(0, 1 - dist / 200);
+    const base = 0.07 + highlight * 0.12;
+    const hue = highlight > 0.05
+      ? `rgba(${Math.round(180 + highlight * 75)}, ${Math.round(50 + highlight * 10)}, 255, ${base})`
+      : 'rgba(140, 40, 210, 0.07)';
+    gx.strokeStyle = hue;
+    gx.lineWidth = highlight > 0.05 ? 1 + highlight : 1;
+    gx.beginPath();
+    gx.moveTo(0, y); gx.lineTo(GW, y);
+    gx.stroke();
+  }
+  // Vertical
+  for (let c = 0; c < cols; c++) {
+    const x = c * CELL - ox + CELL;
+    const dist = Math.abs(x - mouseX);
+    const highlight = Math.max(0, 1 - dist / 200);
+    const base = 0.07 + highlight * 0.12;
+    const hue = highlight > 0.05
+      ? `rgba(255, ${Math.round(40 + highlight * 30)}, ${Math.round(120 + highlight * 80)}, ${base})`
+      : 'rgba(140, 40, 210, 0.07)';
+    gx.strokeStyle = hue;
+    gx.lineWidth = highlight > 0.05 ? 1 + highlight : 1;
+    gx.beginPath();
+    gx.moveTo(x, 0); gx.lineTo(x, GH);
+    gx.stroke();
+  }
+
+  // ── Intersection dots ──
+  gx.globalAlpha = 1;
+  for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rows; r++) {
+      const x = c * CELL - ox + CELL;
+      const y = r * CELL - oy + CELL;
+      const dist = Math.hypot(x - mouseX, y - mouseY);
+      const glow = Math.max(0, 1 - dist / 180);
+      if (glow > 0.05) {
+        gx.beginPath();
+        gx.arc(x, y, 2 + glow * 3, 0, Math.PI * 2);
+        gx.fillStyle = `rgba(220, 80, 255, ${glow * 0.8})`;
+        gx.fill();
+        // outer ring
+        gx.beginPath();
+        gx.arc(x, y, 5 + glow * 8, 0, Math.PI * 2);
+        gx.fillStyle = `rgba(220, 80, 255, ${glow * 0.15})`;
+        gx.fill();
+      } else {
+        // subtle base dot
+        const pulse = 0.15 + 0.1 * Math.sin(gt * 1.5 + c * 0.4 + r * 0.3);
+        gx.beginPath();
+        gx.arc(x, y, 1, 0, Math.PI * 2);
+        gx.fillStyle = `rgba(160, 50, 220, ${pulse})`;
+        gx.fill();
+      }
+    }
+  }
+
+  gx.globalAlpha = 1;
+  requestAnimationFrame(drawGrid);
+}
+
+resizeGrid();
+window.addEventListener('resize', resizeGrid);
+requestAnimationFrame(drawGrid);
+
+resize();
+createStars(280);
+draw();
+window.addEventListener('resize', () => { resize(); createStars(280); });
+
+// ── PLANET ──
+const pc = document.getElementById('planet-canvas');
+const px = pc.getContext('2d');
+pc.width = 380; pc.height = 380;
+const CX = 190, CY = 190, PR = 68;
+let pAngle = 0;
+
+function drawPlanet(ts) {
+  px.clearRect(0, 0, 380, 380);
+  pAngle = ts * 0.00025;
+
+  // ── Multi-layer atmosphere corona ──
+  for (let i = 6; i >= 1; i--) {
+    const glow = px.createRadialGradient(CX, CY, PR * 0.85, CX, CY, PR + i * 16);
+    const a = 0.07 / i;
+    glow.addColorStop(0,   `rgba(200, 80, 255, ${a * 1.5})`);
+    glow.addColorStop(0.4, `rgba(255, 60, 160, ${a})`);
+    glow.addColorStop(1,   'transparent');
+    px.beginPath();
+    px.arc(CX, CY, PR + i * 16, 0, Math.PI * 2);
+    px.fillStyle = glow;
+    px.fill();
+  }
+
+  // ── RINGS — back half (drawn before planet) ──
+  px.save();
+  px.translate(CX, CY);
+  const ringTilt = 0.28;
+
+  // Outermost ring back
+  for (let ri = 3; ri >= 1; ri--) {
+    const rw = PR * (1.8 + ri * 0.35);
+    const rh = rw * ringTilt;
+    const alpha = [0.12, 0.28, 0.18][ri - 1];
+    const col = ri === 2 ? [255, 100, 200] : [180, 70, 255];
+    const lw  = [3, 10, 5][ri - 1];
+    const rg = px.createLinearGradient(-rw, 0, rw, 0);
+    rg.addColorStop(0,    'transparent');
+    rg.addColorStop(0.12, `rgba(${col},${alpha * 0.4})`);
+    rg.addColorStop(0.38, `rgba(${col[0]},${col[1]},${col[2]},${alpha})`);
+    rg.addColorStop(0.5,  `rgba(${col[0]},${col[1]},${col[2]},${alpha * 1.4})`);
+    rg.addColorStop(0.62, `rgba(${col[0]},${col[1]},${col[2]},${alpha})`);
+    rg.addColorStop(0.88, `rgba(${col},${alpha * 0.4})`);
+    rg.addColorStop(1,    'transparent');
+    px.beginPath();
+    px.ellipse(0, 0, rw, rh, 0, Math.PI, Math.PI * 2);
+    px.strokeStyle = rg;
+    px.lineWidth = lw;
+    px.stroke();
+  }
+  px.restore();
+
+  // ── PLANET SPHERE ──
+  px.save();
+  px.beginPath();
+  px.arc(CX, CY, PR, 0, Math.PI * 2);
+  px.clip();
+
+  // Deep space base
+  px.fillStyle = '#06011a';
+  px.fillRect(0, 0, 380, 380);
+
+  // Rich sphere shading — lit from top-left
+  const sphereGrad = px.createRadialGradient(CX - PR * 0.55, CY - PR * 0.55, PR * 0.05, CX + PR * 0.1, CY + PR * 0.1, PR * 1.4);
+  sphereGrad.addColorStop(0,    '#7a2fcc');
+  sphereGrad.addColorStop(0.2,  '#5a18a8');
+  sphereGrad.addColorStop(0.45, '#380d7a');
+  sphereGrad.addColorStop(0.7,  '#1e0650');
+  sphereGrad.addColorStop(1,    '#050110');
+  px.fillStyle = sphereGrad;
+  px.fillRect(0, 0, 380, 380);
+
+  // ── Swirling cloud bands ──
+  const bands = [
+    { y: 0.10, w: 0.09, col: [220, 90, 255],  speed:  0.5,  alpha: 0.22 },
+    { y: 0.22, w: 0.06, col: [255, 60, 150],  speed: -0.35, alpha: 0.18 },
+    { y: 0.35, w: 0.11, col: [160, 50, 255],  speed:  0.6,  alpha: 0.25 },
+    { y: 0.50, w: 0.13, col: [255, 80, 200],  speed: -0.45, alpha: 0.20 },
+    { y: 0.64, w: 0.08, col: [120, 30, 200],  speed:  0.4,  alpha: 0.22 },
+    { y: 0.76, w: 0.07, col: [255, 100, 180], speed: -0.3,  alpha: 0.16 },
+    { y: 0.88, w: 0.09, col: [180, 60, 240],  speed:  0.5,  alpha: 0.18 },
+  ];
+
+  for (const band of bands) {
+    const by = CY - PR + band.y * PR * 2;
+    const bh = band.w * PR * 2;
+    const shift = (pAngle * band.speed * 60) % (PR * 2);
+    const [r, g, b] = band.col;
+
+    // Main band
+    const bandGrad = px.createLinearGradient(0, by - bh, 0, by + bh);
+    bandGrad.addColorStop(0, 'transparent');
+    bandGrad.addColorStop(0.5, `rgba(${r},${g},${b},${band.alpha})`);
+    bandGrad.addColorStop(1, 'transparent');
+    px.fillStyle = bandGrad;
+    px.fillRect(CX - PR, by - bh, PR * 2, bh * 2);
+
+    // Moving wisps
+    for (let s = 0; s < 4; s++) {
+      const wx = CX - PR + ((shift + s * PR * 0.55) % (PR * 2));
+      px.beginPath();
+      px.ellipse(wx, by + (s % 2 === 0 ? 2 : -2), PR * 0.4, bh * 0.35, 0, 0, Math.PI * 2);
+      px.fillStyle = `rgba(${r},${g},${b},${band.alpha * 0.7})`;
+      px.fill();
+    }
+  }
+
+  // ── Great storm eye ──
+  px.save();
+  px.translate(CX - 10, CY + 8);
+  const eyeGrad = px.createRadialGradient(0, 0, 0, 0, 0, 12);
+  eyeGrad.addColorStop(0,   'rgba(255, 200, 255, 0.9)');
+  eyeGrad.addColorStop(0.3, 'rgba(255, 100, 220, 0.6)');
+  eyeGrad.addColorStop(0.7, 'rgba(180, 50, 255, 0.3)');
+  eyeGrad.addColorStop(1,   'transparent');
+  for (let ring = 5; ring >= 1; ring--) {
+    const a = pAngle * (ring % 2 === 0 ? 0.6 : -0.4);
+    px.beginPath();
+    px.ellipse(0, 0, ring * 5, ring * 3, a, 0, Math.PI * 2);
+    px.strokeStyle = `rgba(255, 120, 240, ${0.35 / ring})`;
+    px.lineWidth = 1.5;
+    px.stroke();
+  }
+  px.beginPath(); px.arc(0, 0, 12, 0, Math.PI * 2);
+  px.fillStyle = eyeGrad; px.fill();
+  px.beginPath(); px.arc(0, 0, 4, 0, Math.PI * 2);
+  px.fillStyle = 'rgba(255,240,255,0.95)'; px.fill();
+  px.restore();
+
+  // ── Terminator (dark side shadow) ──
+  const terminator = px.createRadialGradient(CX + PR * 0.35, CY - PR * 0.1, PR * 0.2, CX + PR * 0.6, CY, PR * 1.1);
+  terminator.addColorStop(0,    'transparent');
+  terminator.addColorStop(0.45, 'transparent');
+  terminator.addColorStop(0.72, 'rgba(3, 0, 14, 0.55)');
+  terminator.addColorStop(1,    'rgba(3, 0, 14, 0.92)');
+  px.fillStyle = terminator;
+  px.fillRect(0, 0, 380, 380);
+
+  // ── Specular highlight ──
+  const spec = px.createRadialGradient(CX - PR * 0.42, CY - PR * 0.45, 0, CX - PR * 0.3, CY - PR * 0.3, PR * 0.7);
+  spec.addColorStop(0,   'rgba(255, 240, 255, 0.18)');
+  spec.addColorStop(0.4, 'rgba(200, 160, 255, 0.07)');
+  spec.addColorStop(1,   'transparent');
+  px.fillStyle = spec;
+  px.fillRect(0, 0, 380, 380);
+
+  // ── Rim light (backlit edge) ──
+  const rim = px.createRadialGradient(CX, CY, PR * 0.82, CX, CY, PR);
+  rim.addColorStop(0,   'transparent');
+  rim.addColorStop(0.6, 'transparent');
+  rim.addColorStop(1,   'rgba(180, 80, 255, 0.35)');
+  px.fillStyle = rim;
+  px.fillRect(0, 0, 380, 380);
+
+  px.restore(); // end clip
+
+  // ── Planet edge glow ──
+  px.beginPath();
+  px.arc(CX, CY, PR, 0, Math.PI * 2);
+  const edgeGlow = px.createRadialGradient(CX, CY, PR - 2, CX, CY, PR + 4);
+  edgeGlow.addColorStop(0, 'rgba(200, 80, 255, 0.7)');
+  edgeGlow.addColorStop(1, 'transparent');
+  px.strokeStyle = edgeGlow;
+  px.lineWidth = 3;
+  px.stroke();
+
+  // ── RINGS — front half ──
+  px.save();
+  px.translate(CX, CY);
+
+  for (let ri = 1; ri <= 3; ri++) {
+    const rw = PR * (1.8 + ri * 0.35);
+    const rh = rw * ringTilt;
+    const alpha = [0.18, 0.45, 0.28][ri - 1];
+    const col = ri === 2 ? [255, 110, 210] : [190, 80, 255];
+    const lw  = [3, 12, 6][ri - 1];
+    const rg = px.createLinearGradient(-rw, 0, rw, 0);
+    rg.addColorStop(0,    'transparent');
+    rg.addColorStop(0.12, `rgba(${col[0]},${col[1]},${col[2]},${alpha * 0.4})`);
+    rg.addColorStop(0.38, `rgba(${col[0]},${col[1]},${col[2]},${alpha})`);
+    rg.addColorStop(0.5,  `rgba(${col[0]},${col[1]},${col[2]},${alpha * 1.5})`);
+    rg.addColorStop(0.62, `rgba(${col[0]},${col[1]},${col[2]},${alpha})`);
+    rg.addColorStop(0.88, `rgba(${col[0]},${col[1]},${col[2]},${alpha * 0.4})`);
+    rg.addColorStop(1,    'transparent');
+    px.beginPath();
+    px.ellipse(0, 0, rw, rh, 0, 0, Math.PI);
+    px.strokeStyle = rg;
+    px.lineWidth = lw;
+    px.stroke();
+  }
+
+  // ── Animated ring shine — multiple glints sweeping around ──
+  const numGlints = 3;
+  for (let gi = 0; gi < numGlints; gi++) {
+    const glintAngle = pAngle * 0.9 + (gi * Math.PI * 2 / numGlints);
+    for (let ri = 1; ri <= 3; ri++) {
+      const rw = PR * (1.8 + ri * 0.35);
+      const rh = rw * ringTilt;
+      // Only show on front arc (y > 0 in local coords)
+      const gx2 = Math.cos(glintAngle) * rw;
+      const gy2 = Math.sin(glintAngle) * rh;
+      if (gy2 < 0) continue; // skip back half
+
+      const glintSize = [4, 9, 6][ri - 1];
+      const glintAlpha = (0.6 + 0.4 * Math.sin(pAngle * 2.5 + gi * 2.1));
+
+      // Soft outer glow
+      const gs = px.createRadialGradient(gx2, gy2, 0, gx2, gy2, glintSize * 2.5);
+      gs.addColorStop(0,   `rgba(255, 220, 255, ${glintAlpha * 0.5})`);
+      gs.addColorStop(0.4, `rgba(220, 130, 255, ${glintAlpha * 0.25})`);
+      gs.addColorStop(1,   'transparent');
+      px.beginPath();
+      px.arc(gx2, gy2, glintSize * 2.5, 0, Math.PI * 2);
+      px.fillStyle = gs;
+      px.fill();
+
+      // Bright core dot
+      px.beginPath();
+      px.arc(gx2, gy2, glintSize * 0.45, 0, Math.PI * 2);
+      px.fillStyle = `rgba(255, 240, 255, ${glintAlpha * 0.95})`;
+      px.fill();
+
+      // Cross-sparkle lines
+      const sl = glintSize * 1.8;
+      px.save();
+      px.translate(gx2, gy2);
+      px.rotate(pAngle * 1.2 + gi);
+      for (let arm = 0; arm < 4; arm++) {
+        px.rotate(Math.PI / 2);
+        const armGrad = px.createLinearGradient(0, 0, sl, 0);
+        armGrad.addColorStop(0,   `rgba(255,240,255,${glintAlpha * 0.8})`);
+        armGrad.addColorStop(1,   'transparent');
+        px.beginPath();
+        px.moveTo(0, 0);
+        px.lineTo(sl, 0);
+        px.strokeStyle = armGrad;
+        px.lineWidth = 1;
+        px.stroke();
+      }
+      px.restore();
+    }
+  }
+
+  px.restore();
+  requestAnimationFrame(drawPlanet);
+}
+
+requestAnimationFrame(drawPlanet);
+
+function positionPlanet() {
+  const novaEl = document.querySelector('.hero-title .line1');
+  const heroEl = document.querySelector('.hero');
+  const planetEl = document.getElementById('planet-canvas');
+  if (!novaEl || !heroEl || !planetEl) return;
+  const novaRect = novaEl.getBoundingClientRect();
+  const heroRect = heroEl.getBoundingClientRect();
+  const rightX = novaRect.right - heroRect.left;
+  const topY   = novaRect.top - heroRect.top;
+  // Place planet so it sits top-right of the A in NOVA, slightly overlapping
+  planetEl.style.left = (rightX - 280) + 'px';
+  planetEl.style.top  = (topY - 150) + 'px';
+  planetEl.style.transform = 'rotate(40deg)';
+}
+document.fonts.ready.then(positionPlanet);
+window.addEventListener('resize', positionPlanet);
 </script>
 </body>
 </html>
+

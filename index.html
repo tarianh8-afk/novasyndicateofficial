@@ -6,6 +6,7 @@
 <title>Nova Syndicate</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
+
 /* ── HOME STYLES ── */
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -141,18 +142,27 @@
     font-size: 11px;
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.55);
-    border: 1px solid rgba(180,60,220,0.4);
+    color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,45,120,0.7);
     padding: 7px 18px;
     border-radius: 3px;
     margin-bottom: 36px;
-    animation: fadeDown 0.8s ease both;
+    animation: fadeDown 0.8s ease both, badgePulse 3s ease-in-out infinite;
+    background: rgba(255,45,120,0.06);
+    box-shadow: 0 0 10px rgba(255,45,120,0.3), 0 0 24px rgba(180,50,255,0.15), inset 0 0 10px rgba(255,45,120,0.05);
+    text-shadow: 0 0 10px rgba(255,45,120,0.6), 0 0 20px rgba(180,50,255,0.3);
+  }
+
+  @keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255,45,120,0.3), 0 0 24px rgba(180,50,255,0.15), inset 0 0 10px rgba(255,45,120,0.05); border-color: rgba(255,45,120,0.7); }
+    50%       { box-shadow: 0 0 18px rgba(255,45,120,0.55), 0 0 40px rgba(180,50,255,0.3), inset 0 0 16px rgba(255,45,120,0.08); border-color: rgba(255,45,120,1); }
   }
 
   .hero-badge::before {
     content: '+';
     color: var(--pink);
     font-size: 14px;
+    text-shadow: 0 0 8px var(--pink), 0 0 16px var(--pink);
   }
 
   .hero-title {
@@ -173,7 +183,7 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
     animation: fadeDown 0.9s 0.1s ease both;
-    filter: drop-shadow(0 0 30px rgba(255,45,120,0.3));
+    filter: drop-shadow(0 0 2px rgba(255,255,255,0.65)) drop-shadow(0 0 8px rgba(255,255,255,0.35)) drop-shadow(0 0 30px rgba(255,45,120,0.5));
   }
 
   .hero-title .line2 {
@@ -184,7 +194,7 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
     animation: fadeDown 0.9s 0.2s ease both;
-    filter: drop-shadow(0 0 30px rgba(180,40,255,0.3));
+    filter: drop-shadow(0 0 2px rgba(255,255,255,0.65)) drop-shadow(0 0 8px rgba(255,255,255,0.35)) drop-shadow(0 0 30px rgba(180,40,255,0.5));
   }
 
   .hero-sub {
@@ -226,12 +236,13 @@
     border-radius: 4px;
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 0 28px rgba(255,45,120,0.4);
+    box-shadow: 0 0 28px rgba(255,45,120,0.4), 0 0 2px rgba(255,255,255,0.65), 0 0 8px rgba(255,255,255,0.25);
+    text-shadow: 0 0 2px rgba(255,255,255,0.65), 0 0 8px rgba(255,255,255,0.3);
   }
 
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 40px rgba(255,45,120,0.6);
+    box-shadow: 0 0 40px rgba(255,45,120,0.6), 0 0 4px rgba(255,255,255,0.8), 0 0 12px rgba(255,255,255,0.35);
   }
 
   .btn-secondary {
@@ -243,15 +254,18 @@
     padding: 14px 32px;
     background: transparent;
     color: #fff;
-    border: 1px solid rgba(255,255,255,0.3);
+    border: 1px solid rgba(255,255,255,0.5);
     border-radius: 4px;
     cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 2px rgba(255,255,255,0.4), 0 0 10px rgba(255,255,255,0.15);
+    text-shadow: 0 0 2px rgba(255,255,255,0.65), 0 0 8px rgba(255,255,255,0.3);
   }
 
   .btn-secondary:hover {
-    border-color: rgba(255,255,255,0.7);
+    border-color: rgba(255,255,255,0.9);
     background: rgba(255,255,255,0.05);
+    box-shadow: 0 0 4px rgba(255,255,255,0.6), 0 0 16px rgba(255,255,255,0.25);
   }
 
   /* ── COLLABORATORS SECTION ── */
@@ -509,6 +523,7 @@
 /* ── ROUTER ── */
 #page-home { display: block; }
 #page-team { display: none; }
+
 </style>
 </head>
 <body>
@@ -517,28 +532,10 @@
 <canvas id="grid-canvas"></canvas>
 
 <nav>
-  <a class="nav-logo" href="#" onclick="showPage('home')">Nova Syndicate</a>
+  <a class="nav-logo" href="index.html">Nova Syndicate</a>
   <ul class="nav-links">
-    <li><a href="#" id="nav-home" class="active" onclick="showPage('home')">Home</a></li>
-    <li><a href="#" id="nav-team" onclick="showPage('team')">Team</a></li>
-    <li><a href="#">Status</a></li>
-    <li><a href="#">Information</a></li>
-    <li><a href="#">Announcements</a></li>
-  </ul>
-  <div class="nav-clock" id="clock">00:00:00</div>
-</nav>
-
-<!-- HOME PAGE -->
-<div id="page-home">
-<canvas id="stars-canvas"></canvas>
-<canvas id="grid-canvas"></canvas>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="nova-syndicate.html" style="text-decoration:none;">Nova Syndicate</a>
-  <ul class="nav-links">
-    <li><a href="nova-syndicate.html" class="active">Home</a></li>
-    <li><a href="nova-syndicate-team.html">Team</a></li>
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="team.html">Team</a></li>
     <li><a href="#">Status</a></li>
     <li><a href="#">Information</a></li>
     <li><a href="#">Announcements</a></li>
@@ -558,7 +555,7 @@
   <div class="hero-divider"></div>
   <div class="hero-btns">
     <button class="btn-primary">Join Discord</button>
-    <button class="btn-secondary" onclick="showPage('team')">Our Team</button>
+    <button class="btn-secondary" onclick="location.href='team.html'">Our Team</button>
   </div>
 </section>
 
@@ -585,160 +582,6 @@
     <span class="status-value">TikTok Active</span>
   </div>
 </div>
-</div>
-
-<!-- TEAM PAGE -->
-<div id="page-team">
-<main class="page">
-
-  <div class="page-header">
-    <div class="page-badge">Nova Syndicate</div>
-    <h1 class="page-title">Our Team</h1>
-    <p class="page-sub">The people behind Nova Syndicate</p>
-  </div>
-
-  <!-- LEADERSHIP -->
-  <div class="section">
-    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Leadership</div></div>
-    <div class="card-grid">
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#6a1a8a,#2a0050)">T</div>
-        </div>
-        <div class="member-name">Tazz</div>
-        <div class="member-role-label">Founder</div>
-        <div class="member-bio">Visionary and founder of Nova Syndicate.</div>
-        <div class="member-badge">Founder</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#5a1878,#200040)">T</div>
-        </div>
-        <div class="member-name">Tristan</div>
-        <div class="member-role-label">Founder</div>
-        <div class="member-bio">Visionary and founder of Nova Syndicate.</div>
-        <div class="member-badge">Founder</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#4a1268,#180035)">J</div>
-        </div>
-        <div class="member-name">Jme</div>
-        <div class="member-role-label co">Co-Founder</div>
-        <div class="member-bio">Helping shape the foundation of the Syndicate.</div>
-        <div class="member-badge co">Co-Founder</div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- MANAGEMENT -->
-  <div class="section">
-    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Management</div></div>
-    <div class="card-grid">
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#0a3060,#010c25)">Z</div>
-        </div>
-        <div class="member-name">Batman</div>
-        <div class="member-role-label mgmt">Discord Management</div>
-        <div class="member-bio">Managing the Discord server and channels.</div>
-        <div class="member-badge mgmt">Discord Management</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#0a2850,#010820)">V</div>
-        </div>
-        <div class="member-name">Kyle</div>
-        <div class="member-role-label mgmt">Community Manager</div>
-        <div class="member-bio">Building and growing the Nova Syndicate community.</div>
-        <div class="member-badge mgmt">Community Manager</div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ADMINISTRATOR -->
-  <div class="section">
-    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Administrator</div></div>
-    <div class="card-grid">
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#2a0a60,#0a0230)">L</div>
-        </div>
-        <div class="member-name">Joe</div>
-        <div class="member-role-label" style="color:#ffaa44;">Lead Administrator</div>
-        <div class="member-bio">Leading the admin team and overseeing all operations.</div>
-        <div class="member-badge" style="border-color:rgba(255,170,68,0.38);background:rgba(255,170,68,0.06);">Lead Admin</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#1a0860,#080220)">A</div>
-        </div>
-        <div class="member-name">None</div>
-        <div class="member-role-label" style="color:#ff8844;">Administrator</div>
-        <div class="member-bio">Managing server infrastructure and permissions.</div>
-        <div class="member-badge" style="border-color:rgba(255,136,68,0.38);background:rgba(255,136,68,0.06);">Administrator</div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- MODS -->
-  <div class="section">
-    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Mods</div></div>
-    <div class="card-grid">
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#004a30,#001510)">H</div>
-        </div>
-        <div class="member-name">flightsimplayer</div>
-        <div class="member-role-label mod">Head Moderator</div>
-        <div class="member-bio">Leading the moderation team and enforcing the rules.</div>
-        <div class="member-badge mod">Head Mod</div>
-      </div>
-
-      <div class="card">
-        <div class="card-top-line"></div>
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
-          <div class="avatar-img" style="background:linear-gradient(135deg,#006040,#001a10)">P</div>
-        </div>
-        <div class="member-name">None</div>
-        <div class="member-role-label mod">Moderator</div>
-        <div class="member-bio">Keeping the community safe and active.</div>
-        <div class="member-badge mod">Moderator</div>
-      </div>
-
-    </div>
-  </div>
-
-</main>
-</div>
 
 <div class="status-bar">
   <div class="status-item"><span class="status-dot dot-green"></span><span class="status-label">Discord</span><span class="status-value">Online</span></div>
@@ -747,14 +590,6 @@
 </div>
 
 <script>
-function showPage(page) {
-  document.getElementById('page-home').style.display = page === 'home' ? 'block' : 'none';
-  document.getElementById('page-team').style.display = page === 'team' ? 'block' : 'none';
-  document.getElementById('nav-home').classList.toggle('active', page === 'home');
-  document.getElementById('nav-team').classList.toggle('active', page === 'team');
-  window.scrollTo(0, 0);
-  if (page === 'home') { setTimeout(positionPlanet, 100); }
-}
 
 // ── CLOCK ──
 function updateClock() {
@@ -1363,13 +1198,7 @@ function positionPlanet() {
 }
 document.fonts.ready.then(positionPlanet);
 window.addEventListener('resize', positionPlanet);
+
 </script>
-
-
-<script>
-// Clock already running from home JS above
-</script>
-
 </body>
 </html>
-

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Syndicate — Information</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root { --pink:#ff2d78; --magenta:#cc44ff; --purple:#9933ff; --dark:#05030f; }
+  html, body { width:100%; min-height:100%; background:var(--dark); color:#fff; font-family:'Rajdhani',sans-serif; overflow-x:hidden; }
+  #stars-canvas, #grid-canvas { position:fixed; inset:0; pointer-events:none; }
+  #stars-canvas{z-index:0;} #grid-canvas{z-index:1;}
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:56px; background:rgba(5,3,15,0.75); backdrop-filter:blur(12px); border-bottom:1px solid rgba(180,50,220,0.15); }
+  .nav-logo { font-family:'Orbitron',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.15em; color:var(--pink); text-transform:uppercase; text-decoration:none; }
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a { font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.6); text-decoration:none; transition:color 0.2s; position:relative; }
+  .nav-links a.active { color:#fff; }
+  .nav-links a.active::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--pink); }
+  .nav-links a:hover { color:#fff; }
+  .nav-clock { font-family:'Share Tech Mono',monospace; font-size:13px; color:rgba(255,255,255,0.8); background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); padding:6px 14px; border-radius:4px; }
+
+  /* PAGE */
+  .page { position:relative; z-index:10; padding:100px 60px 100px; max-width:860px; margin:0 auto; }
+
+  /* HEADER */
+  .page-header { text-align:center; margin-bottom:52px; }
+  .page-badge { display:inline-flex; align-items:center; gap:8px; font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.85); border:1px solid rgba(255,45,120,0.7); padding:6px 16px; border-radius:3px; margin-bottom:20px; animation:fadeUp 0.8s ease both, badgePulse 3s ease-in-out infinite; background:rgba(255,45,120,0.06); box-shadow:0 0 10px rgba(255,45,120,0.3),0 0 24px rgba(180,50,255,0.15),inset 0 0 10px rgba(255,45,120,0.05); text-shadow:0 0 10px rgba(255,45,120,0.6),0 0 20px rgba(180,50,255,0.3); }
+  .page-badge::before { content:'+'; color:var(--pink); margin-right:2px; text-shadow:0 0 8px var(--pink),0 0 16px var(--pink); }
+  .page-title { font-family:'Orbitron',sans-serif; font-weight:700; font-size:clamp(44px,8vw,88px); background:linear-gradient(160deg,#ff8ed4 0%,#ff2d78 50%,#e040fb 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 0 2px rgba(255,255,255,0.65)) drop-shadow(0 0 8px rgba(255,255,255,0.35)) drop-shadow(0 0 30px rgba(255,45,120,0.5)); animation:fadeUp 0.8s 0.1s ease both; margin-bottom:12px; }
+  .page-sub { font-size:15px; color:rgba(255,255,255,0.38); letter-spacing:0.04em; font-weight:500; animation:fadeUp 0.8s 0.2s ease both; }
+
+  /* INFO CARD */
+  .info-card {
+    position:relative;
+    background:rgba(10,4,28,0.85);
+    border:1px solid rgba(160,45,220,0.22);
+    border-radius:14px;
+    padding:28px 32px;
+    margin-bottom:18px;
+    backdrop-filter:blur(8px);
+    overflow:hidden;
+    animation:fadeUp 0.8s ease both;
+    transition:border-color 0.3s, box-shadow 0.3s;
+  }
+  .info-card:hover { border-color:rgba(255,45,120,0.35); box-shadow:0 6px 32px rgba(180,40,255,0.1); }
+  .info-card::before { content:''; position:absolute; top:0; left:8%; right:8%; height:1px; background:linear-gradient(90deg,transparent,rgba(255,45,120,0.35),transparent); }
+  .info-card::after { content:''; position:absolute; left:0; top:12%; bottom:12%; width:2px; background:linear-gradient(180deg,transparent,rgba(255,45,120,0.6),rgba(180,50,255,0.5),transparent); border-radius:2px; }
+
+  /* CARD HEADING */
+  .card-heading {
+    display:flex; align-items:center; gap:10px;
+    font-family:'Share Tech Mono',monospace;
+    font-size:11px; font-weight:700;
+    letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--pink);
+    text-shadow:0 0 10px rgba(255,45,120,0.6);
+    margin-bottom:16px;
+    padding-bottom:12px;
+    border-bottom:1px solid rgba(180,50,255,0.15);
+  }
+  .card-heading::before { content:'+'; color:var(--pink); text-shadow:0 0 8px var(--pink); }
+
+  /* CARD TEXT */
+  .card-text { font-size:14px; color:rgba(255,255,255,0.65); line-height:1.75; font-weight:400; }
+
+  /* LIST */
+  .card-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .card-list li { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:rgba(255,255,255,0.65); line-height:1.65; }
+  .card-list li::before { content:'▸'; color:var(--pink); font-size:11px; margin-top:3px; flex-shrink:0; text-shadow:0 0 6px var(--pink); }
+
+  /* QUOTE */
+  .card-quote {
+    margin-top:16px;
+    border-left:3px solid rgba(255,45,120,0.6);
+    padding-left:16px;
+    font-style:italic;
+    color:rgba(255,255,255,0.5);
+    font-size:14px;
+    line-height:1.7;
+    box-shadow:-6px 0 12px -6px rgba(255,45,120,0.3);
+  }
+
+  /* STATUS BAR */
+  .status-bar { position:fixed; bottom:0; left:0; right:0; z-index:100; background:rgba(5,3,15,0.9); border-top:1px solid rgba(180,50,220,0.2); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; gap:48px; height:40px; }
+  .status-item { display:flex; align-items:center; gap:8px; font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; }
+  .status-dot { width:7px; height:7px; border-radius:50%; box-shadow:0 0 6px currentColor; animation:pulse 2s infinite; }
+  .dot-green{background:#00e676;color:#00e676;} .dot-yellow{background:#ffd740;color:#ffd740;} .dot-pink{background:var(--pink);color:var(--pink);}
+  .status-label{color:rgba(255,255,255,0.4);margin-right:2px;} .status-value{color:#fff;font-weight:700;}
+
+  @keyframes fadeUp     { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse      { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  @keyframes badgePulse { 0%,100%{box-shadow:0 0 10px rgba(255,45,120,0.3),0 0 24px rgba(180,50,255,0.15),inset 0 0 10px rgba(255,45,120,0.05);border-color:rgba(255,45,120,0.7)} 50%{box-shadow:0 0 18px rgba(255,45,120,0.55),0 0 40px rgba(180,50,255,0.3),inset 0 0 16px rgba(255,45,120,0.08);border-color:rgba(255,45,120,1)} }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+<canvas id="grid-canvas"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html">Nova Syndicate</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="status.html">Status</a></li>
+    <li><a href="information.html" class="active">Information</a></li>
+    <li><a href="#">Announcements</a></li>
+  </ul>
+  <div class="nav-clock" id="clock">00:00:00</div>
+</nav>
+
+<main class="page">
+
+  <div class="page-header">
+    <div class="page-badge">Nova Syndicate</div>
+    <h1 class="page-title">Information</h1>
+    <p class="page-sub">Everything you need to know about Nova Syndicate</p>
+  </div>
+
+  <!-- WELCOME -->
+  <div class="info-card" style="animation-delay:0.25s">
+    <div class="card-heading">Welcome</div>
+    <p class="card-text">Welcome to NOVA SYNDICATE.</p>
+  </div>
+
+  <!-- SERVER PURPOSE -->
+  <div class="info-card" style="animation-delay:0.3s">
+    <div class="card-heading">Server Purpose</div>
+    <p class="card-text">NOVA SYNDICATE was created to provide an inclusive competitive environment where players of all ranks have the opportunity to grow and compete. We focus on development, teamwork, and maintaining a respectful atmosphere.</p>
+  </div>
+
+  <!-- MEMBERSHIP -->
+  <div class="info-card" style="animation-delay:0.35s">
+    <div class="card-heading">Membership</div>
+    <ul class="card-list">
+      <li>Open to players of all ranks and skill levels</li>
+      <li>Activity and positive attitude are required</li>
+      <li>Respect toward staff and members is expected</li>
+    </ul>
+  </div>
+
+  <!-- TRYOUTS -->
+  <div class="info-card" style="animation-delay:0.4s">
+    <div class="card-heading">Tryouts</div>
+    <p class="card-text">Tryouts are announced periodically in the appropriate channel. When open, details regarding requirements, scheduling, and evaluation criteria will be posted.</p>
+  </div>
+
+  <!-- ACTIVITY EXPECTATIONS -->
+  <div class="info-card" style="animation-delay:0.45s">
+    <div class="card-heading">Activity Expectations</div>
+    <p class="card-text" style="margin-bottom:14px">Members are expected to:</p>
+    <ul class="card-list">
+      <li>Stay active within the server</li>
+      <li>Participate in team activities when available</li>
+      <li>Maintain good sportsmanship</li>
+    </ul>
+  </div>
+
+  <!-- STAFF STRUCTURE -->
+  <div class="info-card" style="animation-delay:0.5s">
+    <div class="card-heading">Staff Structure</div>
+    <p class="card-text">Our staff team ensures the server remains organized, safe, and professional. All moderation decisions are made to protect the integrity of NOVA SYNDICATE.</p>
+  </div>
+
+  <!-- COMMUNITY VALUES -->
+  <div class="info-card" style="animation-delay:0.55s">
+    <div class="card-heading">Community Values</div>
+    <p class="card-text" style="margin-bottom:12px">NOVA SYNDICATE is built on respect, growth, and opportunity. Toxicity, discrimination, and disruptive behavior are not tolerated.</p>
+    <p class="card-text" style="margin-bottom:16px">We are committed to building not only strong competitors, but a strong community.</p>
+    <div class="card-quote">Represent the name with pride.</div>
+  </div>
+
+</main>
+
+<div class="status-bar">
+  <div class="status-item"><span class="status-dot dot-green"></span><span class="status-label">Discord</span><span class="status-value">Online</span></div>
+  <div class="status-item"><span class="status-dot dot-yellow"></span><span class="status-label">Team</span><span class="status-value">10 Members</span></div>
+  <div class="status-item"><span class="status-dot dot-pink"></span><span class="status-label">Social</span><span class="status-value">TikTok Active</span></div>
+</div>
+
+<script>
+function updateClock(){const now=new Date(),h=String(now.getHours()).padStart(2,'0'),m=String(now.getMinutes()).padStart(2,'0'),s=String(now.getSeconds()).padStart(2,'0');document.getElementById('clock').textContent=`${h}:${m}:${s}`;}
+updateClock();setInterval(updateClock,1000);
+
+const canvas=document.getElementById('stars-canvas'),ctx=canvas.getContext('2d');
+let W,H,stars=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+function createStars(n){stars=[];for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+0.2,alpha:Math.random()*0.8+0.2,twinkleSpeed:Math.random()*0.02+0.005,twinkleOffset:Math.random()*Math.PI*2,color:Math.random()<0.3?`hsl(${280+Math.random()*60},100%,70%)`:'#fff'});}
+const orbs=[];const orbColors=['#ff2d78','#cc44ff','#9933ff','#4466ff','#00ccff','#ffcc00'];
+for(let i=0;i<12;i++)orbs.push({x:Math.random(),y:Math.random(),r:Math.random()*3+1.5,color:orbColors[Math.floor(Math.random()*orbColors.length)],alpha:Math.random()*0.6+0.4,twinkleOffset:Math.random()*Math.PI*2,twinkleSpeed:Math.random()*0.03+0.01});
+let t=0;
+function drawStars(){ctx.clearRect(0,0,W,H);t+=0.01;for(const s of stars){const a=s.alpha*(0.5+0.5*Math.sin(t*s.twinkleSpeed*60+s.twinkleOffset));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=s.color;ctx.globalAlpha=a;ctx.fill();}for(const o of orbs){const a=o.alpha*(0.4+0.6*Math.sin(t*o.twinkleSpeed*60+o.twinkleOffset));const g=ctx.createRadialGradient(o.x*W,o.y*H,0,o.x*W,o.y*H,o.r*6);g.addColorStop(0,o.color);g.addColorStop(1,'transparent');ctx.beginPath();ctx.arc(o.x*W,o.y*H,o.r*6,0,Math.PI*2);ctx.fillStyle=g;ctx.globalAlpha=a*0.6;ctx.fill();ctx.beginPath();ctx.arc(o.x*W,o.y*H,o.r,0,Math.PI*2);ctx.fillStyle=o.color;ctx.globalAlpha=a;ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(drawStars);}
+resize();createStars(260);drawStars();
+window.addEventListener('resize',()=>{resize();createStars(260);});
+
+const gc=document.getElementById('grid-canvas'),gx=gc.getContext('2d');
+let GW,GH;const CELL=70;let mouseX=-9999,mouseY=-9999;
+document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
+const cellFlashes=new Map();
+function spawnFlash(){const c=Math.floor(Math.random()*Math.ceil(GW/CELL)),r=Math.floor(Math.random()*Math.ceil(GH/CELL));const pink=Math.random()<0.5;cellFlashes.set(`${c},${r}`,{life:1,decay:0.02+Math.random()*0.03,r:pink?255:140,g:pink?40:30,b:pink?140:255});}
+function resizeGrid(){GW=gc.width=window.innerWidth;GH=gc.height=window.innerHeight;}
+let gt=0,lastFlash=0;
+function drawGrid(ts){gx.clearRect(0,0,GW,GH);gt=ts*0.001;const off=(gt*55)%CELL;const cols=Math.ceil(GW/CELL)+3,rows=Math.ceil(GH/CELL)+3;if(gt-lastFlash>0.3+Math.random()*0.5){spawnFlash();lastFlash=gt;}const rip=gx.createRadialGradient(mouseX,mouseY,0,mouseX,mouseY,160);rip.addColorStop(0,'rgba(200,60,255,0.1)');rip.addColorStop(0.5,'rgba(255,40,120,0.04)');rip.addColorStop(1,'transparent');gx.fillStyle=rip;gx.fillRect(0,0,GW,GH);for(const[key,f]of cellFlashes){f.life-=f.decay;if(f.life<=0){cellFlashes.delete(key);continue;}const[c,r]=key.split(',').map(Number);const x=c*CELL-off+CELL,y=r*CELL-off+CELL;gx.fillStyle=`rgba(${f.r},${f.g},${f.b},${f.life*0.15})`;gx.fillRect(x,y,CELL,CELL);gx.strokeStyle=`rgba(${f.r},${f.g},${f.b},${f.life*0.4})`;gx.lineWidth=1;gx.strokeRect(x+.5,y+.5,CELL-1,CELL-1);}for(let r=0;r<rows;r++){const y=r*CELL-off+CELL;const d=Math.abs(y-mouseY),hi=Math.max(0,1-d/200);gx.strokeStyle=hi>0.05?`rgba(${Math.round(180+hi*75)},50,255,${0.07+hi*0.1})`:'rgba(140,40,210,0.07)';gx.lineWidth=hi>0.05?1+hi:1;gx.beginPath();gx.moveTo(0,y);gx.lineTo(GW,y);gx.stroke();}for(let c=0;c<cols;c++){const x=c*CELL-off+CELL;const d=Math.abs(x-mouseX),hi=Math.max(0,1-d/200);gx.strokeStyle=hi>0.05?`rgba(255,${Math.round(40+hi*30)},${Math.round(120+hi*80)},${0.07+hi*0.1})`:'rgba(140,40,210,0.07)';gx.lineWidth=hi>0.05?1+hi:1;gx.beginPath();gx.moveTo(x,0);gx.lineTo(x,GH);gx.stroke();}gx.globalAlpha=1;for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){const x=c*CELL-off+CELL,y=r*CELL-off+CELL;const dist=Math.hypot(x-mouseX,y-mouseY),glow=Math.max(0,1-dist/180);if(glow>0.05){gx.beginPath();gx.arc(x,y,2+glow*3,0,Math.PI*2);gx.fillStyle=`rgba(220,80,255,${glow*0.8})`;gx.fill();}else{const p=0.15+0.1*Math.sin(gt*1.5+c*0.4+r*0.3);gx.beginPath();gx.arc(x,y,1,0,Math.PI*2);gx.fillStyle=`rgba(160,50,220,${p})`;gx.fill();}}gx.globalAlpha=1;requestAnimationFrame(drawGrid);}
+resizeGrid();window.addEventListener('resize',resizeGrid);requestAnimationFrame(drawGrid);
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 <title>Nova Syndicate</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
+/* ── HOME STYLES ── */
+
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
@@ -362,10 +364,172 @@
     0%, 100% { box-shadow: 0 0 8px rgba(255,45,120,0.3); }
     50%       { box-shadow: 0 0 20px rgba(255,45,120,0.7); }
   }
+
+
+/* ── TEAM STYLES ── */
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --pink:#ff2d78; --magenta:#cc44ff; --purple:#9933ff; --dark:#05030f; }
+  html, body { width:100%; min-height:100%; background:var(--dark); color:#fff; font-family:'Rajdhani',sans-serif; overflow-x:hidden; }
+  #stars-canvas,#grid-canvas { position:fixed; inset:0; pointer-events:none; }
+  #stars-canvas{z-index:0;} #grid-canvas{z-index:1;}
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 40px; height:56px;
+    background:rgba(5,3,15,0.75); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(180,50,220,0.15);
+  }
+  .nav-logo { font-family:'Orbitron',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.15em; color:var(--pink); text-transform:uppercase; text-decoration:none; }
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a { font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.6); text-decoration:none; transition:color 0.2s; position:relative; }
+  .nav-links a.active { color:#fff; }
+  .nav-links a.active::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--pink); }
+  .nav-links a:hover { color:#fff; }
+  .nav-clock { font-family:'Share Tech Mono',monospace; font-size:13px; color:rgba(255,255,255,0.8); background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); padding:6px 14px; border-radius:4px; }
+
+  .page { position:relative; z-index:10; padding:110px 60px 100px; max-width:1100px; margin:0 auto; }
+
+  /* HEADER */
+  .page-header { text-align:center; margin-bottom:52px; }
+  .page-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase;
+    color:rgba(255,255,255,0.45); border:1px solid rgba(180,60,220,0.35);
+    padding:6px 16px; border-radius:3px; margin-bottom:20px;
+    animation:fadeUp 0.8s ease both;
+  }
+  .page-badge::before { content:'+'; color:var(--pink); margin-right:2px; }
+  .page-title {
+    font-family:'Orbitron',sans-serif; font-weight:700; font-size:clamp(44px,8vw,88px);
+    background:linear-gradient(160deg,#ff8ed4 0%,#ff2d78 50%,#e040fb 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    filter:drop-shadow(0 0 28px rgba(255,45,120,0.3));
+    animation:fadeUp 0.8s 0.1s ease both; margin-bottom:12px;
+  }
+  .page-sub { font-size:15px; color:rgba(255,255,255,0.38); letter-spacing:0.04em; font-weight:500; animation:fadeUp 0.8s 0.2s ease both; }
+
+  /* SECTION */
+  .section { margin-bottom:56px; }
+  .section-divider {
+    display:flex; align-items:center; gap:14px; margin-bottom:30px;
+    animation:fadeUp 0.7s 0.25s ease both;
+  }
+  .section-divider::before,.section-divider::after {
+    content:''; flex:1; height:1px;
+    background: rgba(180, 60, 255, 0.55);
+    box-shadow: 0 0 6px rgba(180, 60, 255, 0.4), 0 0 12px rgba(180, 60, 255, 0.2);
+  }
+  .section-label {
+    display:flex; align-items:center; gap:9px;
+    font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:0.32em; text-transform:uppercase;
+    color:rgba(255,255,255,0.7); white-space:nowrap;
+    text-shadow: 0 0 8px rgba(200, 80, 255, 0.6);
+  }
+  .section-dot {
+    width:8px; height:8px; border-radius:50%;
+    background:var(--magenta);
+    box-shadow:0 0 8px var(--magenta), 0 0 16px var(--magenta), 0 0 24px rgba(200,80,255,0.4);
+    animation:pulse 2s infinite;
+  }
+
+  /* GRID */
+  .card-grid { display:flex; flex-wrap:wrap; gap:22px; justify-content:center; animation:fadeUp 0.8s 0.3s ease both; }
+
+  /* CARD */
+  .card {
+    position:relative; width:215px;
+    background:rgba(10,3,28,0.85);
+    border:1px solid rgba(160,45,220,0.28);
+    border-radius:14px; padding:30px 18px 22px;
+    text-align:center; overflow:hidden; cursor:default;
+    transition:transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    backdrop-filter:blur(8px);
+    box-shadow: 0 0 0 1px rgba(180,50,255,0.08), inset 0 0 20px rgba(120,20,200,0.05);
+  }
+  .card:hover { transform:translateY(-5px); border-color:rgba(255,45,120,0.6); box-shadow:0 8px 36px rgba(180,40,255,0.22), 0 0 0 1px rgba(255,45,120,0.15), inset 0 0 24px rgba(160,40,255,0.06); }
+
+  /* left glow bar */
+  .card::before {
+    content:''; position:absolute; top:10%; left:0; bottom:10%;
+    width:2px;
+    background:linear-gradient(180deg,transparent,rgba(255,45,120,0.7),rgba(180,50,255,0.7),transparent);
+    border-radius:2px;
+  }
+
+  /* top highlight line */
+  .card-top-line {
+    position:absolute; top:0; left:8%; right:8%; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,45,120,0.6),rgba(180,50,255,0.6),transparent);
+  }
+
+  /* bottom line */
+  .card::after {
+    content:''; position:absolute; bottom:0; left:8%; right:8%; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(180,50,255,0.4),transparent);
+  }
+
+  /* AVATAR */
+  .avatar-wrap { position:relative; width:76px; height:76px; margin:0 auto 16px; }
+  .avatar-ring { position:absolute; inset:-4px; border-radius:50%; background:conic-gradient(from 0deg,var(--pink),var(--magenta),var(--purple),var(--pink)); animation:spinRing 5s linear infinite; opacity:0.6; }
+  .avatar-ring-mask { position:absolute; inset:2px; border-radius:50%; background:#070115; }
+  .avatar-img { position:absolute; inset:5px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; font-family:'Orbitron',sans-serif; font-size:20px; font-weight:900; color:rgba(255,255,255,0.9); }
+
+  /* INFO */
+  .member-name { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:18px; color:#fff; margin-bottom:4px; }
+  .member-role-label { font-family:'Share Tech Mono',monospace; font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--pink); margin-bottom:12px; }
+  .member-role-label.co    { color:#cc44ff; }
+  .member-role-label.mgmt  { color:#44ddff; }
+  .member-role-label.media { color:#ffcc44; }
+  .member-role-label.mod   { color:#44ff99; }
+  .member-bio { font-size:13px; color:rgba(255,255,255,0.42); line-height:1.55; margin-bottom:16px; font-weight:400; }
+  .member-badge {
+    display:inline-block; font-family:'Share Tech Mono',monospace; font-size:9px;
+    letter-spacing:0.2em; text-transform:uppercase; padding:5px 12px; border-radius:3px;
+    border:1px solid rgba(255,45,120,0.38); color:rgba(255,255,255,0.5); background:rgba(255,45,120,0.06);
+  }
+  .member-badge.co    { border-color:rgba(204,68,255,0.38); background:rgba(204,68,255,0.06); }
+  .member-badge.mgmt  { border-color:rgba(68,221,255,0.38); background:rgba(68,221,255,0.06); }
+  .member-badge.media { border-color:rgba(255,204,68,0.38); background:rgba(255,204,68,0.06); }
+  .member-badge.mod   { border-color:rgba(68,255,153,0.38); background:rgba(68,255,153,0.06); }
+
+  /* STATUS */
+  .status-bar { position:fixed; bottom:0; left:0; right:0; z-index:100; background:rgba(5,3,15,0.9); border-top:1px solid rgba(180,50,220,0.2); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; gap:48px; height:40px; padding:0 40px; }
+  .status-item { display:flex; align-items:center; gap:8px; font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; }
+  .status-dot { width:7px; height:7px; border-radius:50%; box-shadow:0 0 6px currentColor; animation:pulse 2s infinite; }
+  .dot-green{background:#00e676;color:#00e676;} .dot-yellow{background:#ffd740;color:#ffd740;} .dot-pink{background:var(--pink);color:var(--pink);}
+  .status-label{color:rgba(255,255,255,0.4);margin-right:2px;} .status-value{color:#fff;font-weight:700;}
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse  { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  @keyframes spinRing { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+
+/* ── ROUTER ── */
+#page-home { display: block; }
+#page-team { display: none; }
 </style>
 </head>
 <body>
 
+<canvas id="stars-canvas"></canvas>
+<canvas id="grid-canvas"></canvas>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">Nova Syndicate</a>
+  <ul class="nav-links">
+    <li><a href="#" id="nav-home" class="active" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" id="nav-team" onclick="showPage('team')">Team</a></li>
+    <li><a href="#">Status</a></li>
+    <li><a href="#">Information</a></li>
+    <li><a href="#">Announcements</a></li>
+  </ul>
+  <div class="nav-clock" id="clock">00:00:00</div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home">
 <canvas id="stars-canvas"></canvas>
 <canvas id="grid-canvas"></canvas>
 
@@ -394,7 +558,7 @@
   <div class="hero-divider"></div>
   <div class="hero-btns">
     <button class="btn-primary">Join Discord</button>
-    <button class="btn-secondary" onclick="location.href='nova-syndicate-team.html'">Our Team</button>
+    <button class="btn-secondary" onclick="showPage('team')">Our Team</button>
   </div>
 </section>
 
@@ -421,8 +585,177 @@
     <span class="status-value">TikTok Active</span>
   </div>
 </div>
+</div>
+
+<!-- TEAM PAGE -->
+<div id="page-team">
+<main class="page">
+
+  <div class="page-header">
+    <div class="page-badge">Nova Syndicate</div>
+    <h1 class="page-title">Our Team</h1>
+    <p class="page-sub">The people behind Nova Syndicate</p>
+  </div>
+
+  <!-- LEADERSHIP -->
+  <div class="section">
+    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Leadership</div></div>
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-top-line"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
+          <div class="avatar-img" style="background:linear-gradient(135deg,#6a1a8a,#2a0050)">T</div>
+        </div>
+        <div class="member-name">Tazz</div>
+        <div class="member-role-label">Founder</div>
+        <div class="member-bio">Visionary and founder of Nova Syndicate.</div>
+        <div class="member-badge">Founder</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top-line"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
+          <div class="avatar-img" style="background:linear-gradient(135deg,#5a1878,#200040)">T</div>
+        </div>
+        <div class="member-name">Tristan</div>
+        <div class="member-role-label">Founder</div>
+        <div class="member-bio">Visionary and founder of Nova Syndicate.</div>
+        <div class="member-badge">Founder</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top-line"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
+          <div class="avatar-img" style="background:linear-gradient(135deg,#4a1268,#180035)">J</div>
+        </div>
+        <div class="member-name">Jme</div>
+        <div class="member-role-label co">Co-Founder</div>
+        <div class="member-bio">Helping shape the foundation of the Syndicate.</div>
+        <div class="member-badge co">Co-Founder</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MANAGEMENT -->
+  <div class="section">
+    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Management</div></div>
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-top-line"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
+          <div class="avatar-img" style="background:linear-gradient(135deg,#0a3060,#010c25)">Z</div>
+        </div>
+        <div class="member-name">Batman</div>
+        <div class="member-role-label mgmt">Discord Management</div>
+        <div class="member-bio">Managing the Discord server and channels.</div>
+        <div class="member-badge mgmt">Discord Management</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top-line"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
+          <div class="avatar-img" style="background:linear-gradient(135deg,#0a2850,#010820)">V</div>
+        </div>
+        <div class="member-name">Kyle</div>
+        <div class="member-role-label mgmt">Community Manager</div>
+        <div class="member-bio">Building and growing the Nova Syndicate community.</div>
+        <div class="member-badge mgmt">Community Manager</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADMINISTRATOR -->
+  <div class="section">
+    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Administrator</div></div>
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-top-line"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
+          <div class="avatar-img" style="background:linear-gradient(135deg,#2a0a60,#0a0230)">L</div>
+        </div>
+        <div class="member-name">Joe</div>
+        <div class="member-role-label" style="color:#ffaa44;">Lead Administrator</div>
+        <div class="member-bio">Leading the admin team and overseeing all operations.</div>
+        <div class="member-badge" style="border-color:rgba(255,170,68,0.38);background:rgba(255,170,68,0.06);">Lead Admin</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top-line"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
+          <div class="avatar-img" style="background:linear-gradient(135deg,#1a0860,#080220)">A</div>
+        </div>
+        <div class="member-name">None</div>
+        <div class="member-role-label" style="color:#ff8844;">Administrator</div>
+        <div class="member-bio">Managing server infrastructure and permissions.</div>
+        <div class="member-badge" style="border-color:rgba(255,136,68,0.38);background:rgba(255,136,68,0.06);">Administrator</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODS -->
+  <div class="section">
+    <div class="section-divider"><div class="section-label"><span class="section-dot"></span>Mods</div></div>
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-top-line"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
+          <div class="avatar-img" style="background:linear-gradient(135deg,#004a30,#001510)">H</div>
+        </div>
+        <div class="member-name">flightsimplayer</div>
+        <div class="member-role-label mod">Head Moderator</div>
+        <div class="member-bio">Leading the moderation team and enforcing the rules.</div>
+        <div class="member-badge mod">Head Mod</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top-line"></div>
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div><div class="avatar-ring-mask"></div>
+          <div class="avatar-img" style="background:linear-gradient(135deg,#006040,#001a10)">P</div>
+        </div>
+        <div class="member-name">None</div>
+        <div class="member-role-label mod">Moderator</div>
+        <div class="member-bio">Keeping the community safe and active.</div>
+        <div class="member-badge mod">Moderator</div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+</div>
+
+<div class="status-bar">
+  <div class="status-item"><span class="status-dot dot-green"></span><span class="status-label">Discord</span><span class="status-value">Online</span></div>
+  <div class="status-item"><span class="status-dot dot-yellow"></span><span class="status-label">Team</span><span class="status-value">10 Members</span></div>
+  <div class="status-item"><span class="status-dot dot-pink"></span><span class="status-label">Social</span><span class="status-value">TikTok Active</span></div>
+</div>
 
 <script>
+function showPage(page) {
+  document.getElementById('page-home').style.display = page === 'home' ? 'block' : 'none';
+  document.getElementById('page-team').style.display = page === 'team' ? 'block' : 'none';
+  document.getElementById('nav-home').classList.toggle('active', page === 'home');
+  document.getElementById('nav-team').classList.toggle('active', page === 'team');
+  window.scrollTo(0, 0);
+  if (page === 'home') { setTimeout(positionPlanet, 100); }
+}
+
 // ── CLOCK ──
 function updateClock() {
   const now = new Date();
@@ -1031,6 +1364,12 @@ function positionPlanet() {
 document.fonts.ready.then(positionPlanet);
 window.addEventListener('resize', positionPlanet);
 </script>
+
+
+<script>
+// Clock already running from home JS above
+</script>
+
 </body>
 </html>
 
